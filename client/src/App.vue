@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import Navbar from './components/Navbar.vue';
 
 </script>
 
 <template>
-<h1>Teltonika Academy project 1</h1>
+<Navbar />
+<router-view />
 </template>
 
 <style scoped>
