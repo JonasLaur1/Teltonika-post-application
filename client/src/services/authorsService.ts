@@ -27,7 +27,7 @@ axiosInstance.interceptors.response.use(
 export default{
  async getAuthors(){
     try{
-        const response = await axios.get('/base_url/authors')
+        const response = await axiosInstance.get('/authors')
         return response.data
     } catch (error){
         throw error;
@@ -36,7 +36,7 @@ export default{
 
 async getAuthorById(id: number){
     try{
-        const response = await axios.get(`/base_url/authors/${id}`)
+        const response = await axiosInstance.get(`/authors/${id}`)
         return response.data
     }catch(error){
         throw error
