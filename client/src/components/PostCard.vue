@@ -4,25 +4,44 @@ import type AuthorType from '@/types/author';
 import authorsService from '@/services/authorsService';
 import { useNotificationStore } from '@/store/NotificationStore';
 import { onMounted, ref } from 'vue';
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
 
 const notificationStore = useNotificationStore()
+const author = ref<AuthorType | null>(null)
 
-function willOpenDetails(){
-  notificationStore.addSuccessNotification("Will open post details in the future.")
+async function getAuthor(id: number){
+    try{
+        const data = await authorsService.getAuthorById(id)
+        author.value = data
+    }catch(error){
+        notificationStore.addErrorNotification(String(error))
+    }
+}
+
+function openDetails(post: postType){
+    router.push({
+        name: 'singlepost',
+        params: {id: post.id}
+    })
 }
 
 function editPost(){
   notificationStore.addSuccessNotification("Will open form to edit post in the future")
 }
 
-defineProps<{
+const props = defineProps<{
     post: postType
 }>()
 
+onMounted(()=> {
+    getAuthor(props.post.authorId)
+})
 </script>
 
 <template>
-<div class="p-4 cursor-pointer" @click="willOpenDetails">
+<div class="p-4 cursor-pointer" @click="openDetails(post)">
     <div class="bg-base-100 rounded-box shadow-lg max-w-2xl mx-auto">
         <div class="p-4 hover:bg-base-200 transition-colors duration-200 border-b border-base-300 last:border-b-0">
             <div class="flex justify-between items-center gap-4">

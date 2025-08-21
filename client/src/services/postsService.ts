@@ -13,7 +13,7 @@ axiosInstance.interceptors.response.use(
  
         if (error.response) {
             code = error.response.status;
-            if (code === 404) message = "Not found";
+            if (code === 404) message = "Not found" ;
             else if (code === 400) message = "Invalid credentials";
             else if (code === 401) message = "Unauthorized";
             else if (code >= 500) message = "Server error";
@@ -28,15 +28,33 @@ axiosInstance.interceptors.response.use(
 export default{
     async getPosts(){
         try{
-            const response = await axios.get('/base_url/posts')
+            const response = await axiosInstance.get('/posts')
             return response.data
         } catch(error) {
             throw error
         }
+
     },
-    async getPostsWithAuthor(){
+    async getPostById(id: number){
         try{
-            const response = await axios.get(`/base_url/posts?_expand=author`)
+            const response = await axiosInstance.get(`/posts/${id}`)
+            return response.data
+        }catch(error){
+            throw error
+        }
+    },
+
+    async getPostByIdWithAuthor(id: number){
+        try{
+            const response = await axiosInstance.get(`/posts/${id}?_expand=author`)
+            return response.data
+        }catch(error){
+            throw error
+        }
+    },
+        async getPostsWithAuthor(){
+        try{
+            const response = await axiosInstance.get(`/posts?_expand=author`)
             return response.data
         }catch(error){
             throw error
