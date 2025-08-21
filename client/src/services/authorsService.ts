@@ -1,12 +1,46 @@
 import axios from 'axios'
 
+const axiosInstance = axios.create({
+    baseURL: "/base_url",
+    timeout: 2000,
+});
+
+axiosInstance.interceptors.response.use(
+    (response) => response,
+    (error) => {
+        let code;
+        let message;
+ 
+        if (error.response) {
+            code = error.response.status;
+            if (code === 404) message = "Not found";
+            else if (code === 400) message = "Invalid credentials";
+            else if (code === 401) message = "Unauthorized";
+            else if (code >= 500) message = "Server error";
+        } else {
+            message = "Unexpected error occurred";
+        }
+        return Promise.reject(message);
+    }
+);
+ 
 export default{
  async getAuthors(){
     try{
-        const response = await axios.get("/base_url" + "/authors")
+        const response = await axios.get('/base_url/authors')
         return response.data
     } catch (error){
         throw error;
     }
+},
+
+async getAuthorById(id: number){
+    try{
+        const response = await axios.get(`/base_url/authors/${id}`)
+        return response.data
+    }catch(error){
+        throw error
+    }
 }
+
 }
