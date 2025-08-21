@@ -10,9 +10,9 @@ export const useNotificationStore = defineStore('notifications',() => {
     function addNotification (notification: NotificationType){
         const exists = notifications.value.some((n) => n.type === notification.type && n.message === notification.message)
 
-        // if(exists){
-        //     return
-        // }
+        if(exists){
+            return
+        }
 
         const newNotification = {...notification, id: Date.now()}
 
