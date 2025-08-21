@@ -11,8 +11,8 @@ async function fetchAuthors() {
   try {
     const data = await authorsService.getAuthors()
     authors.value = data
-  } catch (error) {
-    notificationStore.addErrorNotification(String(error));
+  } catch (error:any) {
+    notificationStore.addErrorNotification(error);
   }
 }
 onMounted(() => {
