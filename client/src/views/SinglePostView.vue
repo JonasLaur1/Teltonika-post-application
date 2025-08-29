@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import postsService from '@/services/postsService';
-import type postType from '@/types/post';
+import type postType from '@/types/Post';
 import { onMounted, ref } from 'vue';
 import { useNotificationStore } from '@/store/NotificationStore';
 import { useRoute,useRouter } from 'vue-router'
@@ -14,14 +14,13 @@ const postId = Number(route.params.id)
 
 async function getPost(id: number){
     try{
-        const data = await postsService.getPostByIdWithAuthor(id)
+        const data = await postsService.getPostById(id)
         post.value = data
     }catch(error:any){
         router.push({
             name: 'NotFound'
         })
         notificationStore.addErrorNotification(error)
-
     }
 }
 
@@ -31,7 +30,7 @@ onMounted(() => {
 </script>
 
 <template>
-<div class="min-h-screen bg-gray-900 p-6">
+<div class="min-h-screen dark:bg-gray-900 p-6">
     <div class="max-w-4xl mx-auto">
         <article v-if="post" class="bg-base-100 rounded-box shadow-lg">
             <div class="p-8 border-b border-base-300">

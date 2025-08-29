@@ -1,9 +1,12 @@
 <script setup lang="ts">
-import type AuthorType from '@/types/author';
-
-defineProps<{
+import type AuthorType from '@/types/Author';
+import { computed } from 'vue';
+const props = defineProps<{
     author: AuthorType
 }>()
+
+const authorField = computed(() => { return props.author.created_at >= props.author.updated_at ? 'Created: ' + new Date(props.author.created_at).toLocaleDateString() : 'Updated: ' + new Date(props.author.updated_at).toLocaleDateString()})
+
 
 </script>
 

@@ -1,3 +1,4 @@
+import type postType from '@/types/Post';
 import axios from 'axios'
 
 const axiosInstance = axios.create({
@@ -26,36 +27,24 @@ axiosInstance.interceptors.response.use(
  
  
 export default{
-    async getPosts(){
-        try{
-            const response = await axiosInstance.get('/posts')
-            return response.data
-        } catch(error) {
-            throw error
-        }
-
-    },
     async getPostById(id: number){
         try{
-            const response = await axiosInstance.get(`/posts/${id}`)
+            const URL = `/posts/${id}?_expand=author`
+            const response = await axiosInstance.get(URL)
             return response.data
         }catch(error){
             throw error
         }
     },
-
-    async getPostByIdWithAuthor(id: number){
+        async getPosts(itemsPerPage: number, currentPage: number, searchValue :string) : Promise<[postType[], number, number]>{
         try{
-            const response = await axiosInstance.get(`/posts/${id}?_expand=author`)
-            return response.data
-        }catch(error){
-            throw error
-        }
-    },
-        async getPostsWithAuthor(){
-        try{
-            const response = await axiosInstance.get(`/posts?_expand=author`)
-            return response.data
+            const URL = `/posts?_expand=author&_page=${currentPage}&_limit=${itemsPerPage}${searchValue ? `&q=${searchValue}` : ''}`
+            const response = await axiosInstance.get(URL)
+            const total = response.headers['x-total-count']
+            const data = response.data
+            let maxPage : number = 0
+            maxPage = Math.ceil(total / itemsPerPage)
+            return [data, total, maxPage]
         }catch(error){
             throw error
         }

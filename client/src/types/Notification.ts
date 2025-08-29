@@ -1,4 +1,4 @@
-export default interface NotificationType{
+export default interface Notification{
     id?: number
     type: 'success' | 'error'
     message: string

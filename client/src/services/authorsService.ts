@@ -25,10 +25,15 @@ axiosInstance.interceptors.response.use(
 );
  
 export default{
- async getAuthors(){
+ async getAuthors(currentPage: number, itemsPerPage: number, searchValue: string){
     try{
-        const response = await axiosInstance.get('/authors')
-        return response.data
+        const URL = `/authors?_page=${currentPage}&_limit=${itemsPerPage}${searchValue ? `&q=${searchValue}` : ''}`
+        const response = await axiosInstance.get(URL)
+        const total = response.headers['x-total-count']
+        const data = response.data
+        let maxPage : number = 0
+        maxPage = Math.ceil(total / itemsPerPage)
+        return [data, total, maxPage]
     } catch (error){
         throw error;
     }
@@ -36,7 +41,8 @@ export default{
 
 async getAuthorById(id: number){
     try{
-        const response = await axiosInstance.get(`/authors/${id}`)
+        const URL = `/base_url/authors/${id}`
+        const response = await axios.get(URL)
         return response.data
     }catch(error){
         throw error

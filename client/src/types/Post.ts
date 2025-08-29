@@ -1,5 +1,5 @@
-import type AuthorType from "./author"
-export default interface postType{
+import type AuthorType from "./Author"
+export default interface Post{
     id: number
     title: string
     body: string

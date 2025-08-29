@@ -1,24 +1,14 @@
 <script setup lang="ts">
-import type postType from '@/types/post';
-import type AuthorType from '@/types/author';
+import type postType from '@/types/Post';
+import type AuthorType from '@/types/Author';
 import authorsService from '@/services/authorsService';
 import { useNotificationStore } from '@/store/NotificationStore';
-import { onMounted, ref } from 'vue';
+import { onMounted, ref, computed } from 'vue';
 import { useRouter } from 'vue-router'
 
 const router = useRouter()
 
 const notificationStore = useNotificationStore()
-const author = ref<AuthorType | null>(null)
-
-async function getAuthor(id: number){
-    try{
-        const data = await authorsService.getAuthorById(id)
-        author.value = data
-    }catch(error){
-        notificationStore.addErrorNotification(String(error))
-    }
-}
 
 function openDetails(post: postType){
     router.push({
@@ -31,13 +21,13 @@ function editPost(){
   notificationStore.addSuccessNotification("Will open form to edit post in the future")
 }
 
+const authorField = computed(() => { return props.post.created_at >= props.post.updated_at ? 'Created: ' + new Date(props.post.created_at).toLocaleDateString() : 'Updated: ' + new Date(props.post.updated_at).toLocaleDateString()})
+
 const props = defineProps<{
     post: postType
 }>()
 
-onMounted(()=> {
-    getAuthor(props.post.authorId)
-})
+
 </script>
 
 <template>
@@ -56,11 +46,8 @@ onMounted(()=> {
                         Author unknown
                     </div>
                     <div class="text-sm uppercase font-medium text-base-content/60 mt-2">
-                        <span v-if="post.created_at >= post.updated_at">
-                            Created: {{ new Date(post.created_at).toLocaleDateString() }}
-                        </span>
-                        <span v-else>
-                            Updated: {{ new Date(post.updated_at).toLocaleDateString() }}
+                        <span>
+                            {{ authorField }}
                         </span>
                     </div>
                 </div>
