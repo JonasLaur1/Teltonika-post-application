@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type postType from '@/types/post';
+import type postType from '@/types/Post';
 import PostCard from './PostCard.vue';
 
 defineProps<{

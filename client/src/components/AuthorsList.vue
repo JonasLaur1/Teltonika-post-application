@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type AuthorType from '@/types/author';
+import type AuthorType from '@/types/Author';
 import AuthorCard from './AuthorCard.vue';
 defineProps<{
     authors: AuthorType[];

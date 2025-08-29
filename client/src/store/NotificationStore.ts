@@ -1,5 +1,5 @@
 import { defineStore } from "pinia";
-import type NotificationType from "@/types/NotificationType";
+import type NotificationType from "@/types/Notification";
 import { ref, readonly } from "vue";
 
 export const useNotificationStore = defineStore('notifications',() => {

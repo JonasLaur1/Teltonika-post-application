@@ -4,6 +4,8 @@ import AuthorsView from '@/views/AuthorsView.vue'
 import PostsView from '@/views/PostsView.vue'
 import SinglePostView from '@/views/SinglePostView.vue'
 import NotFound from '@/views/NotFound.vue'
+import { useAuthStore } from '@/store/AuthStore'
+
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -39,6 +41,13 @@ const router = createRouter({
         component: NotFound
     }
   ]
+})
+router.beforeEach((to, from) => {
+const authStore = useAuthStore();
+
+  if(authStore.isLoggedIn() && to.name === 'login'){
+    return{ name: 'posts' }
+  }
 })
 
 export default router
