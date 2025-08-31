@@ -1,4 +1,4 @@
-export default interface AuthorType{
+export default interface Author{
     id: number
     name: string
     surname: string
