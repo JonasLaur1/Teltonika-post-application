@@ -17,6 +17,7 @@ export const useAuthStore = defineStore("auth", () => {
       }
 
       const response = await userService.loginUser(email, password);
+      localStorage.setItem("userId", response.user.id)
       token.value = response.accessToken;
       localStorage.setItem("token", token.value!);
       router.push({ name: "posts" });
