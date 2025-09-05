@@ -7,7 +7,7 @@ const notifications = notificationStore.notifications
 </script>
 
 <template>
-  <div class="fixed top-5 right-5 flex flex-col gap-2 z-50">
+  <div class="fixed top-5 right-5 flex flex-col gap-2 z-999999">
     <div
       role="alert"
       v-for="notification in notifications"

@@ -3,7 +3,7 @@ import axios from "axios";
 
 const axiosInstance = axios.create({
   baseURL: "/base_url",
-  timeout: 2000,
+  timeout: 3000,
 });
 
 axiosInstance.interceptors.response.use(

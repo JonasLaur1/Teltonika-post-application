@@ -9,7 +9,8 @@ import Pagination from "@/components/Pagination.vue";
 import SearchBar from "@/components/SearchBar.vue";
 import debounce from "debounce";
 import Modal from "@/components/Modal.vue";
-
+import { useAuthStore } from "@/store/AuthStore";
+const authStore = useAuthStore();
 const notificationStore = useNotificationStore();
 const posts = ref<postType[]>([]);
 const currentPage = ref(1);
@@ -31,7 +32,7 @@ async function fetchPosts() {
     const currentMaxPage = Math.ceil(itemCount.value / itemsPerPage);
     if (itemCount.value !== total) {
       itemCount.value = total;
-      if (currentMaxPage !== maxPage) {
+      if (currentMaxPage > maxPage) {
         currentPage.value = maxPage;
       }
     }
@@ -69,6 +70,7 @@ watch(searchInput, async () => {
           class="btn btn-primary btn-md hover:bg-primary-focus transition-colors"
           :disabled="modalState"
           @click="openModal"
+          v-if="authStore.token"
         >
           Add New Post
         </button>
