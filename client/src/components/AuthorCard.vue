@@ -51,6 +51,11 @@ const handleEdit = async (values: { name: string; surname: string; id: number })
 
 const removeAuthor = async (id: number) => {
   try {
+    if(!localStorage.getItem("token")){
+      notificationStore.addErrorNotification("Unauthorized")
+      closeModal()
+      return
+    }
     const response = await authorsService.deleteAuthor(id);
     closeModal();
     notificationStore.addSuccessNotification("Successfully deleted author");
