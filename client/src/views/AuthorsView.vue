@@ -44,7 +44,6 @@ const debouncedFetchAuthots = debounce(fetchAuthors, 300);
 const onSubmit = async (values: any) => {
   try {
     if (localStorage.getItem("token") && localStorage.getItem("token") === authStore.token) {
-      console.log("Form values:", values);
       const trimmedName = values.newName.replace(/\s+/g, " ").trim();
       const trimmedSurname = values.newSurname.replace(/\s+/g, " ").trim();
       const response = await authorsService.createAuthor(trimmedName,trimmedSurname);

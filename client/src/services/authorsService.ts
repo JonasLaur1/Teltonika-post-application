@@ -3,11 +3,20 @@ import axios from "axios";
 const axiosInstance = axios.create({
   baseURL: "/base_url",
   timeout: 3000,
-  headers: {
-    Authorization: `Bearer ${localStorage.getItem("token")}`,
-  },
 });
 
+axiosInstance.interceptors.request.use(
+  (config) => {
+    const token = localStorage.getItem("token")
+    if(token){
+      config.headers.Authorization = `Bearer ${token}`
+    }
+    return config
+  },
+  (error) => {
+    return Promise.reject(error);
+  }
+)
 axiosInstance.interceptors.response.use(
   (response) => response,
   (error) => {
@@ -28,7 +37,7 @@ axiosInstance.interceptors.response.use(
 );
 
 export default {
-  async getAuthors(currentPage: number, itemsPerPage: number, searchValue: string) {
+  async getAuthors(currentPage: number = 1, itemsPerPage: number = 9999, searchValue: string = "") {
     try {
       const URL = `/authors?_page=${currentPage}&_limit=${itemsPerPage}${
         searchValue ? `&q=${searchValue}` : ""
