@@ -7,6 +7,22 @@ The focus of this project is strictly **technical** — clean structure, maintai
 
 ---
 
+## 📸 Screenshots
+
+### Login Page
+![Login](./ReadmePhotos/login.png)
+
+### Posts Page
+![Posts](./ReadmePhotos/Posts.png)
+
+### Detailed Post View
+![Detailed](./ReadmePhotos/Detailed.png)
+
+### Authors Page
+![Authors](./ReadmePhotos/Authors.png)
+
+---
+
 ## 🎯 Project Goals
 - Maintainable, readable code structure
 - Clear separation of UI logic and application logic
